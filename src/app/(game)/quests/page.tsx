@@ -62,11 +62,21 @@ export default function QuestsPage() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      {/* Header */}
+    <div className="flex flex-col gap-7">
+      {totalMultiplier > 1.0 && (
+        <div className="inline-flex items-center self-start gap-1.5 px-2.5 py-1 bg-zinc-900 border border-amber-400/60 text-[11px] font-sans text-amber-300">
+          <Sparkles className="w-3.5 h-3.5 text-amber-400" strokeWidth={1.5} />
+          <span>
+            Active Multiplier: <strong className="font-pixel text-amber-400">{totalMultiplier.toFixed(1)}x</strong>
+            {buffs?.midasSurge?.isActive ? " (Midas Surge)" : " (+20% Vitality)"}
+          </span>
+        </div>
+      )}
+
+      {/* Quests Container - Single Parent Card, Subtle Dividers */}
       <PixelCard
         variant="default"
-        title="Quest Board"
+        title={`Active Bounties (${quests?.length ?? 0})`}
         padding="md"
         headerRight={
           <PixelButton
@@ -79,40 +89,13 @@ export default function QuestsPage() {
           </PixelButton>
         }
       >
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-[#0a0a0a] border border-zinc-800 border-t-2 border-t-[#00e5ff] flex items-center justify-center select-none shrink-0">
-            <Scroll className="w-6 h-6 text-[#00e5ff]" strokeWidth={1.5} />
-          </div>
-          <div>
-            <h2 className="font-pixel text-xs sm:text-sm font-bold text-blue-300">
-              Adventurer Bounties
-            </h2>
-            {totalMultiplier > 1.0 && (
-              <div className="mt-1.5 inline-flex items-center gap-1.5 px-2 py-0.5 bg-zinc-900 border border-amber-400/60 text-[10px] font-sans text-amber-300">
-                <Sparkles className="w-3 h-3 text-amber-400" strokeWidth={1.5} />
-                <span>
-                  Active Multiplier: <strong className="font-pixel text-amber-400">{totalMultiplier.toFixed(1)}x</strong>
-                  {buffs?.midasSurge?.isActive ? " (Midas Surge)" : " (+20% Vitality)"}
-                </span>
-              </div>
-            )}
-          </div>
-        </div>
-      </PixelCard>
-
-      {/* Quests Container - Single Parent Card, Subtle Dividers */}
-      <PixelCard
-        variant="default"
-        title={`Active Bounties (${quests?.length ?? 0})`}
-        padding="md"
-      >
         {isLoading ? (
           <div className="flex items-center justify-center py-8 font-sans text-xs text-zinc-500">
             <Loader2 className="w-4 h-4 animate-spin mr-2 text-zinc-500" strokeWidth={2} />
             <span>Inspecting bounty board...</span>
           </div>
         ) : quests && quests.length > 0 ? (
-          <div className="space-y-6">
+          <div className="space-y-4">
             {quests.map((quest, index) => {
               const tierStyle = TIER_COLORS[quest.tier] ?? TIER_COLORS[1];
               const isCompleted = quest.isCompletedCurrentPeriod;
@@ -121,7 +104,7 @@ export default function QuestsPage() {
               return (
                 <div
                   key={quest.id}
-                  className={`${index > 0 ? "pt-6 border-t border-zinc-800/80" : ""} ${
+                  className={`py-4 first:pt-0 last:pb-0 ${index > 0 ? "border-t border-zinc-800/80" : ""} ${
                     isCompleted ? "opacity-60" : ""
                   }`}
                 >

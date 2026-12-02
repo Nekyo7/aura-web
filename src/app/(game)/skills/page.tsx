@@ -32,46 +32,18 @@ export default function SkillsPage() {
   });
 
   return (
-    <div className="flex flex-col gap-6">
-      {/* Page Header */}
-      <PixelCard
-        variant="default"
-        title="Skills & Mastery"
-        padding="md"
-        headerRight={
-          <PixelButton
-            variant="primary"
-            size="sm"
-            onClick={() => setIsCreateModalOpen(true)}
-            icon={<Plus className="w-3.5 h-3.5" strokeWidth={2} />}
-          >
-            New Skill
-          </PixelButton>
-        }
-      >
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-[#0a0a0a] border border-zinc-800 border-t-2 border-t-[#ffc600] flex items-center justify-center select-none shrink-0">
-            <Zap className="w-6 h-6 text-[#ffc600]" strokeWidth={1.5} />
-          </div>
-          <div>
-            <h2 className="font-pixel text-xs sm:text-sm font-bold text-amber-300">
-              Active Skill Crucible
-            </h2>
-          </div>
-        </div>
-      </PixelCard>
-
+    <div className="flex flex-col gap-7">
       {/* Embedded One-Tap Activity Logger */}
       <LogTimeSheet />
 
       {/* Rust Ward Active Banner */}
       {skills && skills.length > 0 && skills[0].isRustWardActive && (
-        <div className="p-3 bg-zinc-950 border border-cyan-500/40 text-cyan-200 font-sans text-xs flex items-center justify-between">
+        <div className="p-4 bg-zinc-950 border border-cyan-500/40 text-cyan-200 font-sans text-xs flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <Shield className="w-5 h-5 text-cyan-300 shrink-0" strokeWidth={1.5} />
             <div>
               <span className="font-bold block text-cyan-300">Rust Ward Barrier Active</span>
-              <span className="text-xs text-zinc-400">All disciplines shielded from rust accumulation</span>
+              <span className="text-xs text-zinc-400">All disciplines shielded from rust</span>
             </div>
           </div>
           <span className="text-[10px] px-2 py-0.5 bg-zinc-900 border border-zinc-800 text-cyan-400 font-bold font-pixel">
@@ -85,6 +57,16 @@ export default function SkillsPage() {
         variant="default"
         title={`Trained Disciplines (${skills?.length ?? 0})`}
         padding="md"
+        headerRight={
+          <PixelButton
+            variant="primary"
+            size="sm"
+            onClick={() => setIsCreateModalOpen(true)}
+            icon={<Plus className="w-3.5 h-3.5" strokeWidth={2} />}
+          >
+            New Skill
+          </PixelButton>
+        }
       >
         {isLoading ? (
           <div className="flex items-center justify-center py-8 font-sans text-xs text-zinc-500">
@@ -92,7 +74,7 @@ export default function SkillsPage() {
             <span>Consulting the Codex...</span>
           </div>
         ) : skills && skills.length > 0 ? (
-          <div className="space-y-6">
+          <div className="space-y-4">
             {skills.map((skill, index) => {
               const hours = (skill.minutesLogged / 60).toFixed(1);
               const rankInfo = skill.rank;
@@ -103,7 +85,7 @@ export default function SkillsPage() {
               return (
                 <div
                   key={skill.id}
-                  className={`${index > 0 ? "pt-6 border-t border-zinc-800/80" : ""}`}
+                  className={`py-4 first:pt-0 last:pb-0 ${index > 0 ? "border-t border-zinc-800/80" : ""}`}
                 >
                   <div className="flex items-start justify-between gap-3 mb-2.5">
                     <div className="flex flex-col min-w-0">

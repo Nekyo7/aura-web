@@ -249,7 +249,7 @@ export async function completeManualQuest(
 
       const summary = computeReward(rewardInput, rewardCtx);
 
-      // 7. Mark instance completed
+      // 7. Mark instance completed (and auto-archive one-off quests so they leave the active board)
       await tx.questInstance.update({
         where: { id: instance.id },
         data: {
@@ -257,6 +257,13 @@ export async function completeManualQuest(
           completedAt: occurredAt,
         },
       });
+
+      if (quest.repeat === "ONCE") {
+        await tx.quest.update({
+          where: { id: quest.id },
+          data: { isArchived: true },
+        });
+      }
 
       // 8. Write ActivityEvent ledger
       const event = await tx.activityEvent.create({

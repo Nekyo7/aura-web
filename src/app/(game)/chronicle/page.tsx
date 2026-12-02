@@ -14,18 +14,15 @@ export default function ChroniclePage() {
   const activePayload = selectedHistoryPayload || currentWeek?.payload;
 
   return (
-    <div className="flex flex-col gap-6 pb-12 max-w-2xl mx-auto">
+    <div className="flex flex-col gap-7 pb-12 max-w-2xl mx-auto">
       {/* Ancient Book Spine Header */}
-      <div className="bg-[#141210] border border-[#333333] border-t-2 border-t-[#ffc600] p-4 text-center shadow-none relative">
+      <div className="bg-[#141210] border border-[#333333] border-t-2 border-t-[#ffc600] p-5 text-center shadow-none relative">
         <span className="font-sans text-[10px] uppercase tracking-widest text-[#d4b996] block mb-1 font-semibold">
           Sacred Archive of Life OS
         </span>
         <h1 className="font-pixel text-sm sm:text-base font-bold text-[#fef08a] tracking-wide">
           The Weekly Chronicle
         </h1>
-        <p className="font-sans text-xs text-[#d4b996] mt-0.5 italic">
-          Recorded in immutable ink from the crucible of daily deeds
-        </p>
       </div>
 
       {/* Loading Skeleton */}

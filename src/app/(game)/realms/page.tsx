@@ -38,7 +38,7 @@ export default function RealmsPage() {
     : null;
 
   return (
-    <div className="flex flex-col gap-6 pb-12">
+    <div className="flex flex-col gap-7 pb-12">
       {/* Header Banner - De-cluttered (Subtitle removed) */}
       <PixelCard variant="default" padding="md">
         <div className="flex items-center gap-4">
@@ -90,7 +90,7 @@ export default function RealmsPage() {
 
       {/* 7 Realms Cards */}
       {!isLoading && realms && (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-7">
           {realms.map((k) => {
             const isTreasury = k.slug === "treasury";
             const IconComponent = REALM_ICONS[k.slug] || Globe;
@@ -198,17 +198,17 @@ export default function RealmsPage() {
                           <Coins className="w-3.5 h-3.5" strokeWidth={1.5} />
                           <span>Automated Rank Up Payout</span>
                         </div>
-                        <p className="text-zinc-400 text-[11px]">
+                        <p className="text-zinc-400 text-[11px] leading-relaxed">
                           This realm automatically absorbs mastery across all disciplines. When any skill ranks up, the Bank of Mastery gains <strong className="text-amber-300 font-medium">+50 Realm XP</strong>, awarding you <strong className="text-amber-400 font-medium">+150 MB</strong> and <strong className="text-cyan-400 font-medium">+1 CC</strong>.
                         </p>
                       </div>
                     </div>
                   ) : hasSkills ? (
-                    <div className="space-y-2">
+                    <div className="space-y-4">
                       {k.topSkills.map((s) => (
                         <div
                           key={s.id}
-                          className="flex items-center justify-between py-1 text-xs font-sans"
+                          className="flex items-center justify-between py-2 text-xs font-sans"
                         >
                           <div className="flex items-center gap-2">
                             <span className="text-zinc-200 font-medium">

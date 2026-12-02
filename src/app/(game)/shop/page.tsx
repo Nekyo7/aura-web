@@ -145,7 +145,7 @@ export default function ShopPage() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-7">
       {/* Wallet Balance Strip */}
       <PixelCard variant="highlight" padding="md">
         <div className="flex items-center justify-between">
@@ -248,7 +248,7 @@ export default function ShopPage() {
 
       {/* TAB 1: MEW BUCKS (PERSONAL REWARD SHOP) */}
       {activeTab === "MEW_BUCKS" && (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-7">
           <PixelCard
             variant="default"
             title="Personal Treats"
@@ -388,20 +388,22 @@ export default function ShopPage() {
             )}
 
             {/* Rewards List - Subtle Dividers, No Nested Border Boxes */}
-            <div>
+            <div className="space-y-4">
               {loadingRewards ? (
                 <div className="py-8 text-center font-sans text-xs text-zinc-500 flex items-center justify-center">
                   <Loader2 className="w-4 h-4 animate-spin mr-2 text-zinc-500" strokeWidth={2} />
                   <span>Opening the Vault...</span>
                 </div>
               ) : rewards && rewards.length > 0 ? (
-                rewards.map((reward) => {
+                rewards.map((reward, index) => {
                   const canAfford = (balances?.mb ?? 0) >= reward.costMb;
 
                   return (
                     <div
                       key={reward.id}
-                      className="py-3.5 border-b border-zinc-800/80 first:pt-0 last:border-b-0 last:pb-0 flex items-center justify-between gap-3"
+                      className={`py-4 first:pt-0 last:pb-0 flex items-center justify-between gap-3 ${
+                        index > 0 ? "border-t border-zinc-800/80" : ""
+                      }`}
                     >
                       <div className="flex items-center gap-3 min-w-0 flex-1">
                         <div className="w-9 h-9 bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0">
@@ -455,11 +457,11 @@ export default function ShopPage() {
 
       {/* TAB 2: CHRONO CHIRALS (RECOVERY TOOLS) */}
       {activeTab === "CHRONO" && (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-7">
           <PixelCard variant="default" title="Chrono Sanctuary" padding="md">
-            <div className="space-y-6">
+            <div className="space-y-4">
               {/* Item 1: Midas Surge */}
-              <div className="pb-6 border-b border-zinc-800/80 flex flex-col gap-2.5">
+              <div className="py-4 first:pt-0 border-b border-zinc-800/80 flex flex-col gap-2.5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0">
@@ -497,7 +499,7 @@ export default function ShopPage() {
               </div>
 
               {/* Item 2: Second Wind */}
-              <div className="pb-6 border-b border-zinc-800/80 flex flex-col gap-2.5">
+              <div className="py-4 border-b border-zinc-800/80 flex flex-col gap-2.5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0">
@@ -535,7 +537,7 @@ export default function ShopPage() {
               </div>
 
               {/* Item 3: Rust Ward */}
-              <div className="pb-6 border-b border-zinc-800/80 flex flex-col gap-2.5">
+              <div className="py-4 border-b border-zinc-800/80 flex flex-col gap-2.5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0">
@@ -573,7 +575,7 @@ export default function ShopPage() {
               </div>
 
               {/* Item 4: Chrono Rewind */}
-              <div className="flex flex-col gap-2.5">
+              <div className="py-4 last:pb-0 flex flex-col gap-2.5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0">

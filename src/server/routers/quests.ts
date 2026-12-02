@@ -115,7 +115,9 @@ export const questsRouter = router({
         })
       );
 
-      return enrichedQuests;
+      return input?.includeArchived
+        ? enrichedQuests
+        : enrichedQuests.filter((q) => !(q.repeat === "ONCE" && q.isCompletedCurrentPeriod));
     }),
 
   /**

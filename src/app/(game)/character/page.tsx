@@ -18,24 +18,21 @@ import {
   ChevronUp,
 } from "lucide-react";
 
-const TIER_INFO: Record<string, { label: string; badge: string; color: string; desc: string }> = {
+const TIER_INFO: Record<string, { label: string; badge: string; color: string }> = {
   THRIVING: {
     label: "THRIVING",
     badge: "+20% Rewards",
     color: "text-emerald-400 border-zinc-800 bg-zinc-900/90",
-    desc: "Peak vitality. +20% boost to AP & Mew Bucks rewards.",
   },
   NEUTRAL: {
     label: "NEUTRAL",
     badge: "1.00x Base",
     color: "text-amber-400 border-zinc-800 bg-zinc-900/90",
-    desc: "Steady state. Standard 1.0x reward gains.",
   },
   WEAKENED: {
     label: "WEAKENED",
     badge: "0.80x Multiplier",
     color: "text-rose-400 border-zinc-800 bg-zinc-900/90",
-    desc: "Low vitality. 0.8x penalty. Log Camp activities to recover.",
   },
 };
 
@@ -74,7 +71,7 @@ export default function CharacterPage() {
   const tier = TIER_INFO[character.healthTier] ?? TIER_INFO.THRIVING;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-7">
       {/* 1. CHARACTER HEADER & AVATAR BADGE */}
       <PixelCard variant="highlight" title="CHARACTER SHEET" padding="md" className="relative overflow-hidden">
         <div className="flex items-center gap-4">

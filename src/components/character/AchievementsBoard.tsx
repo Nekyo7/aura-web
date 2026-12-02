@@ -78,9 +78,6 @@ export function AchievementsBoard() {
             <h3 className="font-pixel text-xs font-bold text-yellow-300">
               Achievements
             </h3>
-            <p className="font-sans text-[10px] text-neutral-400">
-              Milestones & Divine Proofs
-            </p>
           </div>
         </div>
 

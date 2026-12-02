@@ -33,19 +33,16 @@ const TIER_CONFIG = {
     label: "THRIVING",
     badge: "+20% Rewards",
     color: "text-emerald-400 border-zinc-800 bg-zinc-900/90",
-    desc: "Peak vitality. +20% boost to AP & Mew Bucks rewards.",
   },
   NEUTRAL: {
     label: "NEUTRAL",
     badge: "1.00x Base",
     color: "text-amber-400 border-zinc-800 bg-zinc-900/90",
-    desc: "Steady state. Standard 1.0x reward gains.",
   },
   WEAKENED: {
     label: "WEAKENED",
     badge: "0.80x Multiplier",
     color: "text-rose-400 border-zinc-800 bg-zinc-900/90",
-    desc: "Low vitality. 0.8x penalty. Log Camp physical activity to recover.",
   },
 };
 
@@ -95,7 +92,6 @@ export const VitalityHUD: React.FC<VitalityHUDProps> = ({
             {vitality.hp} / 100
           </span>
         </div>
-        <p className="font-sans text-xs text-zinc-500">{tier.desc}</p>
 
         {/* 10 Discrete Segmented Blocks */}
         <div className="grid grid-cols-10 gap-1.5 h-3.5 pt-1">

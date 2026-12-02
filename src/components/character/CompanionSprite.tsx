@@ -138,7 +138,7 @@ export function CompanionSprite() {
             </div>
 
             {/* Speech Dialogue Bubble */}
-            <div className="p-2.5 bg-zinc-950 border-l-2 border-[#b026ff] text-xs font-sans text-zinc-300 leading-snug">
+            <div className="p-2.5 bg-zinc-950 border-l-2 border-[#b026ff] text-xs font-sans text-zinc-300 leading-relaxed">
               <span className="font-sans text-[10px] text-[#b026ff] block mb-0.5 uppercase tracking-wide font-medium">
                 Familiar Echo:
               </span>
@@ -149,10 +149,7 @@ export function CompanionSprite() {
       </div>
 
       {/* Interactive Controls */}
-      <div className="flex items-center justify-between gap-2 pt-4 mt-4 border-t border-zinc-800/80">
-        <span className="font-sans text-xs text-zinc-500">
-          Reflects 14-day rolling discipline average
-        </span>
+      <div className="flex items-center justify-end gap-2 pt-4 mt-4 border-t border-zinc-800/80">
         <PixelButton
           variant="primary"
           size="sm"
